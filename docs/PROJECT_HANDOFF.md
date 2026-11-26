@@ -987,14 +987,17 @@ Toda tarefa de implementação deve conter:
 
 - Repositório GitHub: `HexerVoodoom/monster_backpack`.
 - Branch padrão: `main`.
-- O repositório estava vazio antes da criação desta documentação.
-- Godot para Windows foi baixado pelo usuário.
-- Ainda não há confirmação de que o ZIP foi extraído ou que o executável foi aberto.
-- Editor integrado do Godot é o fluxo pretendido.
-- GitHub Desktop: instalação e autenticação ainda não confirmadas.
-- Projeto Godot local: ainda não criado.
+- GitHub Desktop foi utilizado para sincronizar e publicar as alterações.
+- Godot foi extraído e o editor integrado foi utilizado para criar o projeto.
+- Projeto Godot inicializado diretamente na raiz do repositório, sem pasta duplicada.
+- Configuração publicada em `project.godot`: Godot **4.7**, renderer **GL Compatibility**.
+- Cena principal publicada em `scenes/main/main.tscn`.
+- A cena principal é um nó `Node2D` chamado `Main`.
+- `project.godot` aponta para a cena principal por UID: `uid://brembxb7ra8w3`.
+- O usuário concluiu o checklist inicial de setup e informou que terminou a organização da cena. O checklist incluía executar o projeto sem erros; a confirmação foi dada na conversa, mas não há log automatizado de execução armazenado no repositório.
 - Nenhum código de gameplay foi implementado.
-- Nenhuma cena funcional foi criada.
+- Nenhum sistema do Backpack Core foi implementado.
+- A estrutura ainda é mínima. Pastas de sistemas como `scripts/`, `data/`, `assets/` e `tests/` devem ser criadas quando o primeiro incremento precisar delas.
 
 ## 21.2 Caminhos sugeridos (não confirmados como existentes)
 
@@ -1003,18 +1006,25 @@ Toda tarefa de implementação deve conter:
 
 O caminho pode ser ajustado ao ambiente real. Não afirmar que esses diretórios já existem.
 
-## 21.3 Setup esperado
+## 21.3 Setup concluído e próximo passo
 
-1. Extrair o ZIP do Godot para uma pasta permanente.
-2. Executar `Godot.exe` e verificar se o Project Manager abre.
-3. Instalar/abrir GitHub Desktop e autenticar.
-4. Clonar `https://github.com/HexerVoodoom/monster_backpack`.
-5. Criar o projeto Godot diretamente na pasta clonada, sem criar uma pasta duplicada `monster_backpack/monster_backpack`.
-6. Usar Godot 4.x Standard, Windows x86_64, renderer Compatibility e GDScript.
-7. Criar a estrutura mínima e configurar o projeto.
-8. Executar o projeto vazio.
-9. Fazer commit inicial do projeto Godot.
-10. Iniciar o Backpack Core Prototype.
+O setup inicial foi concluído. A raiz do repositório contém `project.godot`, e a cena principal está organizada em `scenes/main/main.tscn`.
+
+Configuração observada diretamente nos arquivos publicados:
+- `config/name="Monster Backpack"`
+- `config/features=PackedStringArray("4.7", "GL Compatibility")`
+- `renderer/rendering_method="gl_compatibility"`
+- `run/main_scene="uid://brembxb7ra8w3"`
+- Cena: `scenes/main/main.tscn`, nó raiz `Main` do tipo `Node2D`.
+
+Próxima sequência:
+1. Na nova sessão, conferir se a cópia local está sincronizada com `main`.
+2. Confirmar no editor a versão instalada do Godot (o projeto publicado foi configurado com Godot 4.7).
+3. Abrir o projeto e verificar a cena principal.
+4. Começar o **Backpack Core Prototype**: grade 5 × 4, footprints, posicionamento, rotação permitida, validação de limites/ocupação, adjacência ortogonal e uma interação simples entre criatura e artefato.
+5. Criar testes automatizados para as regras centrais antes de ampliar o escopo.
+
+Não iniciar combate, expedições ou progressão completa antes de validar o protótipo da mochila.
 
 ---
 
